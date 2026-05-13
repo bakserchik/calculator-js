@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator JS</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      width: 300px;
+      text-align: center;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 5px 0;
+      font-size: 18px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      background-color: #3498db;
+      color: white;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="calculator">
+    <h2>Kalkulator</h2>
+
+    <input type="number" id="num1" placeholder="Pierwsza liczba">
+    <input type="number" id="num2" placeholder="Druga liczba">
+
+    <div class="buttons">
+      <button onclick="calculate('+')">+</button>
+      <button onclick="calculate('-')">-</button>
+      <button onclick="calculate('*')">*</button>
+      <button onclick="calculate('/')">/</button>
+      <button onclick="calculate('**')">^</button>
+      <button onclick="clearFields()">C</button>
+    </div>
+
+    <p id="result">Wynik: </p>
+  </div>
+
+  <script>
+    function calculate(operation) {
+
+      const num1 = parseFloat(document.getElementById("num1").value);
+      const num2 = parseFloat(document.getElementById("num2").value);
+
+      if (isNaN(num1) || isNaN(num2)) {
+        document.getElementById("result").textContent =
+          "Podaj poprawne liczby!";
+        return;
+      }
+
+      let result;
+
+      switch(operation) {
+        case '+':
+          result = num1 + num2;
+          break;
+
+        case '-':
+          result = num1 - num2;
+          break;
+
+        case '*':
+          result = num1 * num2;
+          break;
+
+        case '/':
+          if (num2 === 0) {
+            result = "Nie można dzielić przez 0";
+          } else {
+            result = num1 / num2;
+          }
+          break;
+
+        case '**':
+          result = num1 ** num2;
+          break;
+
+        default:
+          result = "Błąd";
+      }
+
+      document.getElementById("result").textContent =
+        "Wynik: " + result;
+    }
+
+    function clearFields() {
+      document.getElementById("num1").value = "";
+      document.getElementById("num2").value = "";
+      document.getElementById("result").textContent = "Wynik:";
+    }
+  </script>
+
+</body>
+</html>
